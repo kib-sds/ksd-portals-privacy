@@ -96,10 +96,15 @@
   <main>
     <div class="card">
       <h1>Informativa Privacy per KSD Portals</h1>
-      <div class="meta">Ultimo aggiornamento: 2026-04-03</div>
+      <div class="meta">Ultimo aggiornamento: 2026-08-13</div>
       <p class="lead">
-        Questa informativa si applica alle estensioni Chrome <strong>KSD Portals New Tab</strong> e
-        <strong>KSD Portals Standalone</strong>.
+        Questa informativa si applica a <strong>KSD Portals versione 2.x</strong> e, per le funzioni di autenticazione assistita, al componente locale <strong>KSD Portals Companion</strong>.
+      </p>
+
+      <h2>Sviluppatore e contatto</h2>
+      <p>
+        KSD Portals è sviluppata e pubblicata da Simone De Stefani.<br>
+        <a href="mailto:sdestefani@gruppokib.it">sdestefani@gruppokib.it</a>
       </p>
 
       <h2>Dati trattati</h2>
@@ -107,18 +112,33 @@
       <ul>
         <li>elenco dei portali inseriti o importati dall'utente;</li>
         <li>nome del portale, URL, eventuale URL di Municipio Virtuale, eventuale immagine personalizzata e metadati associati;</li>
-        <li>impostazioni dell'estensione, incluse le modalita di apertura;</li>
-        <li>statistiche locali d'uso limitate ai conteggi di click e alla data/ora dell'ultimo click.</li>
+        <li>impostazioni dell'estensione e consensi facoltativi;</li>
+        <li>statistiche locali d'uso limitate ai conteggi di click e alla data/ora dell'ultimo click;</li>
+        <li>rilevamento locale delle pagine di login sui soli domini KSD supportati;</li>
+        <li>username, password e codice di autenticazione necessari al login, solo durante il flusso di accesso;</li>
+        <li>indirizzo email configurato, codice ISTAT del portale e nuovi messaggi ricevuti dal mittente KSD atteso, limitatamente all'individuazione del messaggio pertinente e all'estrazione del codice 2FA. Se il comune non è identificabile, il codice viene usato automaticamente solo quando esiste un unico nuovo messaggio compatibile.</li>
       </ul>
+      <p>L'estensione non raccoglie una cronologia generale della navigazione e non opera su siti diversi da quelli indicati nei permessi dichiarati.</p>
 
-      <h2>Dove vengono salvati i dati</h2>
+      <h2>Memorizzazione e durata</h2>
       <ul>
-        <li><code>chrome.storage.local</code> per portali e metadati associati;</li>
-        <li><code>chrome.storage.local</code> per impostazioni e statistiche locali dell'estensione.</li>
+        <li>portali, impostazioni, metadati e statistiche restano in <code>chrome.storage.local</code> fino alla loro rimozione o alla disinstallazione;</li>
+        <li>username, indirizzo email, server IMAP e cartella email sono salvati localmente nella configurazione di KSD Portals Companion;</li>
+        <li>le password sono conservate nel portachiavi protetto del sistema operativo e non in <code>chrome.storage.local</code>;</li>
+        <li>password e codice 2FA transitano in memoria solo durante il login richiesto e non vengono conservati dall'estensione;</li>
+        <li>il companion non sposta e non elimina il messaggio 2FA dopo averne estratto il codice; la conservazione dipende esclusivamente dal server email dell'utente.</li>
       </ul>
 
-      <h2>Richieste di rete</h2>
-      <p>L'estensione puo inviare richieste ai seguenti domini:</p>
+      <h2>Comunicazioni e richieste di rete</h2>
+      <p>Lo sviluppatore non riceve credenziali, email, contenuti delle pagine, elenco dei portali o statistiche d'uso.</p>
+      <p>Quando l'utente abilita l'autenticazione assistita:</p>
+      <ul>
+        <li>l'estensione comunica localmente con KSD Portals Companion tramite Native Messaging;</li>
+        <li>username, password e codice 2FA sono inviati esclusivamente alla pagina di login KSD richiesta dall'utente sui domini <code>*.portal.kibernetes.net</code> e <code>*.portaldemo.kibernetes.net</code>, tramite HTTPS;</li>
+        <li>il companion si collega tramite IMAP su TLS al server email configurato dall'utente e individua il nuovo messaggio 2FA confrontandone, quando disponibile, il codice ISTAT con quello ricavato localmente dal dominio del portale. Senza un ISTAT univoco procede solo se trova un unico nuovo messaggio compatibile.</li>
+      </ul>
+      <p>Codice ISTAT, codice catastale, popolazione e provincia sono letti dal dataset ISTAT incluso nell'estensione e non vengono richiesti a servizi esterni.</p>
+      <p>Quando l'utente abilita separatamente “Recupera gli stemmi da Wikimedia”, il nome del comune viene inviato via HTTPS ai seguenti domini:</p>
       <ul>
         <li><code>it.wikipedia.org</code></li>
         <li><code>commons.wikimedia.org</code></li>
@@ -128,38 +148,41 @@
       <p>Queste richieste sono usate esclusivamente per:</p>
       <ul>
         <li>recuperare stemmi comunali;</li>
-        <li>recuperare metadati comunali;</li>
+        <li>recuperare gli stemmi comunali e le relative attribuzioni;</li>
         <li>recuperare informazioni di attribuzione e licenza collegate alle immagini visualizzate.</li>
       </ul>
+      <p>La ricerca locale tra i portali non viene trasmessa. I servizi KSD, il server email scelto dall'utente e Wikimedia trattano i dati ricevuti secondo le rispettive informative e condizioni.</p>
 
       <h2>Finalita del trattamento</h2>
       <p>I dati sono trattati solo per fornire le funzioni dichiarate dell'estensione:</p>
       <ul>
         <li>organizzazione dei portali comunali;</li>
         <li>apertura rapida dei portali configurati;</li>
-        <li>visualizzazione facoltativa di immagini e metadati comunali.</li>
+        <li>visualizzazione facoltativa degli stemmi comunali;</li>
+        <li>autenticazione assistita ai portali KSD, quando esplicitamente abilitata.</li>
       </ul>
 
-      <h2>Condivisione dei dati</h2>
+      <h2>Condivisione e Limited Use</h2>
       <ul>
-        <li>i dati non vengono venduti;</li>
-        <li>i dati non vengono usati per pubblicita personalizzata;</li>
-        <li>i dati non vengono ceduti a terzi salvo le richieste strettamente necessarie ai servizi Wikimedia sopra indicati.</li>
+        <li>i dati non vengono venduti o usati per pubblicità, profilazione o valutazioni creditizie;</li>
+        <li>i dati non vengono usati per finalità estranee alle funzioni dichiarate;</li>
+        <li>i dati non vengono messi a disposizione di persone né trasferiti a terzi, salvo quanto necessario alle funzioni richieste, per obblighi di legge o per esigenze di sicurezza.</li>
       </ul>
+      <p>L'uso dei dati da parte di KSD Portals rispetta la <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data/">Chrome Web Store User Data Policy</a>, inclusi i requisiti di Limited Use.</p>
 
       <h2>Controllo da parte dell'utente</h2>
       <p>L'utente puo in qualsiasi momento:</p>
       <ul>
         <li>modificare o rimuovere i portali salvati;</li>
+        <li>attivare o disattivare le richieste Wikimedia dal pannello Gestisci;</li>
         <li>cancellare i dati dell'estensione dal browser;</li>
+        <li>disattivare il login automatico senza perdere le altre funzionalita;</li>
+        <li>modificare o rimuovere configurazione e credenziali tramite KSD Portals Companion;</li>
         <li>disinstallare l'estensione.</li>
       </ul>
 
-      <h2>Contatto</h2>
-      <p>
-        Simone De Stefani<br>
-        <a href="mailto:sdestefani@gruppokib.it">sdestefani@gruppokib.it</a>
-      </p>
+      <h2>Modifiche all'informativa</h2>
+      <p>Eventuali modifiche sostanziali alle modalità di trattamento saranno rese visibili prima dell'introduzione del nuovo trattamento e la data di aggiornamento di questa pagina verrà modificata.</p>
 
       <div class="footer">
         Questa pagina puo essere usata come URL pubblico della privacy policy nella dashboard del Chrome Web Store.
